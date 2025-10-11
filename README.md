@@ -4,6 +4,10 @@ The DDDMP library provides a set of serialization and deserialization functions 
 
 This repository contains the DDDMP source code as originally released in the CUDD 3.0.0 bundle. While the code was previously distributed under a non-free educational license, it is now available under the BSD-3-Clause license through this repository.
 
+## Changes in v4.0
+
+- Remove dependency to internal Cudd util header (now compiles only with the public `cudd/cudd.h` header)
+
 ## Build and Install
 
 To build and install the library:
