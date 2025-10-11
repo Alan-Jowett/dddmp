@@ -25,7 +25,8 @@ if(PROJECT_SOURCE_DIR STREQUAL PROJECT_BINARY_DIR)
   message(FATAL_ERROR "In-source builds are not allowed. Please use a separate build directory.")
 endif()
 
-option(DDDMP_BUILD_SHARED_LIBS "Build shared library for the DDDMP library" OFF)
+option(BUILD_SHARED_LIBS "Build shared libraries" OFF)
+option(DDDMP_BUILD_SHARED_LIBS "Build shared library for the DDDMP library" ${BUILD_SHARED_LIBS})
 option(DDDMP_BUILD_TESTS "Build tests for the DDDMP library" OFF) # TODO
 
 # ------------------------------------------------------------------------------
@@ -67,19 +68,21 @@ set(DDDMP_SOURCES
 # ------------------------------------------------------------------------------
 # Get dependencies
 # ------------------------------------------------------------------------------
-include(FetchContent)
 
-set(CUDD_BUILD_SHARED_LIBS ${DDDMP_BUILD_SHARED_LIBS} CACHE BOOL "" FORCE)
-
-FetchContent_Declare(
-  cudd
-  GIT_REPOSITORY https://github.com/cuddorg/cudd.git
-  GIT_TAG        4.0.0-rc2
-  SYSTEM
-  EXCLUDE_FROM_ALL
-  FIND_PACKAGE_ARGS
-) 
-FetchContent_MakeAvailable(cudd)
+if (NOT TARGET cudd)
+  set(CUDD_BUILD_SHARED_LIBS ${DDDMP_BUILD_SHARED_LIBS} CACHE BOOL "" FORCE)
+  
+  include(FetchContent)
+  FetchContent_Declare(
+    cudd
+    GIT_REPOSITORY https://github.com/cuddorg/cudd.git
+    GIT_TAG        4.0.0-rc2
+    SYSTEM
+    EXCLUDE_FROM_ALL
+    FIND_PACKAGE_ARGS
+  ) 
+  FetchContent_MakeAvailable(cudd)
+endif()
 
 # ------------------------------------------------------------------------------
 # Library target
