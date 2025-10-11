@@ -148,8 +148,7 @@ struct Dddmp_Hdr_s {
 #ifdef FREE
 #define DDDMP_FREE(p)  (FREE(p))
 #else
-#define DDDMP_FREE(p)	\
-    ((p)!=NULL)?(free(p)):0)
+#define DDDMP_FREE(p) do { if ((p) != NULL) free(p); (p) = NULL; } while (0)
 #endif
 
 

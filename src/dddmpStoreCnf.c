@@ -1124,7 +1124,7 @@ StoreCnfMaxtermByMaxterm (
     }
   }
 
-  FREE (list);
+  DDDMP_FREE(list);
 
   return (1);
 }
@@ -1204,7 +1204,7 @@ StoreCnfBest (
   DddmpPrintBddAndNext (ddMgr, f, rootN);
 #endif
 
-  FREE (list);
+  DDDMP_FREE (list);
 
   return (DDDMP_SUCCESS);
 }

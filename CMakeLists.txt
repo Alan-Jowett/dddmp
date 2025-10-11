@@ -13,7 +13,7 @@ endif()
 # ------------------------------------------------------------------------------
 project(dddmp
   VERSION 4.0.0
-  DESCRIPTION "DDDMP Library"
+  DESCRIPTION "CUDD DDDMP Library"
   HOMEPAGE_URL "https://github.com/cuddorg/dddmp"
   LANGUAGES C
 )
@@ -38,7 +38,6 @@ set(DDDMP_C_STANDARD ${CMAKE_C_STANDARD})
 set(DDDMP_C_STANDARD_REQUIRED ${CMAKE_C_STANDARD_REQUIRED})
 set(DDDMP_C_EXTENSIONS ${CMAKE_C_EXTENSIONS})
 
-set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # ------------------------------------------------------------------------------
@@ -75,7 +74,7 @@ set(CUDD_BUILD_SHARED_LIBS ${DDDMP_BUILD_SHARED_LIBS} CACHE BOOL "" FORCE)
 FetchContent_Declare(
   cudd
   GIT_REPOSITORY https://github.com/cuddorg/cudd.git
-  GIT_TAG        pitchfork-layout # 4.0.0-rc1
+  GIT_TAG        4.0.0-rc2
   SYSTEM
   EXCLUDE_FROM_ALL
   FIND_PACKAGE_ARGS

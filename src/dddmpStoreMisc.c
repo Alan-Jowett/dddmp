@@ -496,7 +496,7 @@ DddmpCuddDdArrayStorePrefix (
   int i;
 
   /* Build a bit array with the support of f. */
-  sorted = ALLOC(int, nVars);
+  sorted = DDDMP_ALLOC(int, nVars);
   if (sorted == NULL) {
     ddMgr->errorCode = CUDD_MEMORY_OUT;
     Dddmp_CheckAndGotoLabel (1, "Allocation Error.", failure);
@@ -545,7 +545,7 @@ DddmpCuddDdArrayStorePrefix (
         "Error during file store.", failure);
     }
   }
-  FREE(sorted);
+  DDDMP_FREE(sorted);
   sorted = NULL;
   retValue = fprintf(fp, " )\n");
   if (retValue == EOF) {
@@ -579,7 +579,7 @@ DddmpCuddDdArrayStorePrefix (
 
 failure:
     if (sorted != NULL) {
-      FREE(sorted);
+      DDDMP_FREE(sorted);
     }
     if (support != NULL) {
       Cudd_RecursiveDeref(ddMgr,support);
@@ -865,7 +865,7 @@ DddmpCuddDdArrayStoreBlif (
   int i;
 
   /* Build a bit array with the support of f. */
-  sorted = ALLOC (int, nVars);
+  sorted = DDDMP_ALLOC (int, nVars);
   if (sorted == NULL) {
     ddMgr->errorCode = CUDD_MEMORY_OUT;
     Dddmp_CheckAndGotoLabel (1, "Allocation Error.", failure);
@@ -910,7 +910,7 @@ DddmpCuddDdArrayStoreBlif (
         "Error during file store.", failure);
     }
   }
-  FREE(sorted);
+  DDDMP_FREE(sorted);
   sorted = NULL;
 
   /* Write the .output line. */
@@ -944,7 +944,7 @@ DddmpCuddDdArrayStoreBlif (
 
 failure:
   if (sorted != NULL) {
-    FREE(sorted);
+    DDDMP_FREE(sorted);
   }
   if (support != NULL) {
     Cudd_RecursiveDeref(ddMgr,support);
@@ -1203,7 +1203,7 @@ DddmpCuddDdArrayStoreSmv (
   int i;
 
   /* Build a bit array with the support of f. */
-  sorted = ALLOC(int, nVars);
+  sorted = DDDMP_ALLOC(int, nVars);
   if (sorted == NULL) {
     ddMgr->errorCode = CUDD_MEMORY_OUT;
     Dddmp_CheckAndGotoLabel (1, "Allocation Error.", failure);
@@ -1253,7 +1253,7 @@ DddmpCuddDdArrayStoreSmv (
         "Error during file store.", failure);
     }
   }
-  FREE(sorted);
+  DDDMP_FREE(sorted);
   sorted = NULL;
 
   retValue = fprintf (fp, "\nDEFINE\n");
@@ -1267,7 +1267,7 @@ DddmpCuddDdArrayStoreSmv (
 
 failure:
     if (sorted != NULL) {
-      FREE(sorted);
+      DDDMP_FREE(sorted);
     }
     if (support != NULL) {
       Cudd_RecursiveDeref(ddMgr,support);

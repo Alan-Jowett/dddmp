@@ -27,9 +27,12 @@
 /*---------------------------------------------------------------------------*/
 /* Nested includes                                                           */
 /*---------------------------------------------------------------------------*/
-     
-#include "util/util.h"
-#include "cudd/cudd.h"
+
+#include <assert.h>
+#include <string.h>
+#include <stdlib.h>
+
+#include <cudd/cudd.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -43,7 +46,7 @@ extern "C" {
  *  Dddmp format version 
  */
 
-#define DDDMP_VERSION           "DDDMP-2.0"
+#define DDDMP_VERSION           "DDDMP-4.0"
 
 /* 
  *  Returned values (for theorically ALL the function of the package)
