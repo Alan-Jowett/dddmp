@@ -1,0 +1,48 @@
+name: Toolset Test
+
+on:
+    pull_request:
+    push:
+        branches:
+            - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  toolset-test:
+    runs-on: ubuntu-24.04
+    container:
+      image: docker.io/gcc:${{ matrix.toolset-version }}
+    strategy:
+      fail-fast: false
+      matrix:
+        toolset-version: ['10', '11', '12', '13', '14', '15']
+        build_shared_libs: ['ON', 'OFF']
+
+    env:
+        CMAKE_C_COMPILER: gcc
+        CMAKE_CXX_COMPILER: g++
+        CMAKE_GENERATOR: Ninja
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup cmake
+        run: |
+          apt-get update
+          apt-get install -y cmake ninja-build
+
+      - name: Configure
+        run: |
+          cmake -S . -B /tmp/build \
+            -DDDDMP_BUILD_TESTS=ON \
+            -DDDDMP_BUILD_SHARED_LIBS=${{ matrix.build_shared_libs }}
+
+      - name: Build
+        run: cmake --build /tmp/build
+
+      - name: Install
+        run: cmake --install /tmp/build --prefix /tmp/install
